@@ -1,0 +1,59 @@
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Blender
+*.blend1
+*.blend2
+*.blend
+
+# Audio
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Renderizados
+renders/
+frames/
+assembly_temp/
+
+# Archivos temporales
+temp/
+tmp/
+*.log
+
+# Modelos de inteligencia artificial
+*.onnx
+*.pth
+*.pt
+*.safetensors

@@ -1,0 +1,23 @@
+
+{
+    "fps": 30,
+    "width": 540,
+    "height": 960,
+    "duration": 10.9,
+    "scenes": [
+        {
+            "file": "bluetooth_intro_v3.mp4",
+            "start": 0.0,
+            "duration": 5.2
+        },
+        {
+            "file": "harald_animated.mp4",
+            "start": 4.8,
+            "duration": 6.1
+        }
+    ],
+    "transition": {
+        "type": "fade",
+        "duration": 0.4
+    }
+}

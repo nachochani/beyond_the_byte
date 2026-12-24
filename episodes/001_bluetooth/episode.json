@@ -1,0 +1,48 @@
+{
+    "title": "Why Bluetooth Is Named After a Viking",
+    "narration": "narration.wav",
+    "output": "episode_preview.mp4",
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "audio": {
+        "music": {
+            "file": "landing.mp3",
+            "volume": 0.03,
+            "start": 0.0,
+            "fade_in": 0.8,
+            "fade_out": 1.5
+        },
+        "sfx": []
+    },
+    "scenes": [
+        {
+            "file": "bluetooth_intro_v3.mp4",
+            "start": 0
+        },
+        {
+            "file": "harald_animated.mp4",
+            "start": 4.52
+        },
+        {
+            "file": "scandinavia.mp4",
+            "start": 9.50
+        },
+        {
+            "file": "bluetooth_origin.mp4",
+            "start": 13.70
+        },
+        {
+            "file": "connected_devices.mp4",
+            "start": 22.44
+        },
+        {
+            "file": "bluetooth_runes.mp4",
+            "start": 32.72
+        },
+        {
+            "file": "bluetooth_ending.mp4",
+            "start": 39.12
+        }
+    ]
+}

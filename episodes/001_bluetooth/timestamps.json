@@ -1,0 +1,568 @@
+{
+    "language": "en",
+    "duration": 46.125,
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 6.46,
+            "text": "The Bluetooth symbol on your phone is hiding a thousand-year-old secret, and it all started with a Viking King."
+        },
+        {
+            "start": 7.24,
+            "end": 15.24,
+            "text": "In the 10th century, a Danish king named Harold Bluetooth was known for uniting parts of Scandinavia, fast forward to 1996."
+        },
+        {
+            "start": 16.34,
+            "end": 22.44,
+            "text": "An Intel engineer named Jim Cardich suggested Bluetooth as the temporary name for a new wireless technology."
+        },
+        {
+            "start": 22.44,
+            "end": 31.62,
+            "text": "Just as Harold united people, Bluetooth would unite electronic devices, but the name stuck, and here's the coolest part."
+        },
+        {
+            "start": 32.72,
+            "end": 45.1,
+            "text": "The Bluetooth logo combines two ancient runes representing Harold's initials, H and B, so every time you connect your wireless headphones, you're carrying a little piece of Viking history."
+        }
+    ],
+    "words": [
+        {
+            "word": "The",
+            "start": 0.0,
+            "end": 0.48
+        },
+        {
+            "word": "Bluetooth",
+            "start": 0.48,
+            "end": 0.72
+        },
+        {
+            "word": "symbol",
+            "start": 0.72,
+            "end": 1.2
+        },
+        {
+            "word": "on",
+            "start": 1.2,
+            "end": 1.5
+        },
+        {
+            "word": "your",
+            "start": 1.5,
+            "end": 1.6
+        },
+        {
+            "word": "phone",
+            "start": 1.6,
+            "end": 1.96
+        },
+        {
+            "word": "is",
+            "start": 1.96,
+            "end": 2.18
+        },
+        {
+            "word": "hiding",
+            "start": 2.18,
+            "end": 2.52
+        },
+        {
+            "word": "a",
+            "start": 2.52,
+            "end": 2.7
+        },
+        {
+            "word": "thousand",
+            "start": 2.7,
+            "end": 3.04
+        },
+        {
+            "word": "-year",
+            "start": 3.04,
+            "end": 3.36
+        },
+        {
+            "word": "-old",
+            "start": 3.36,
+            "end": 3.66
+        },
+        {
+            "word": "secret,",
+            "start": 3.66,
+            "end": 3.94
+        },
+        {
+            "word": "and",
+            "start": 4.52,
+            "end": 4.8
+        },
+        {
+            "word": "it",
+            "start": 4.8,
+            "end": 4.9
+        },
+        {
+            "word": "all",
+            "start": 4.9,
+            "end": 5.06
+        },
+        {
+            "word": "started",
+            "start": 5.06,
+            "end": 5.4
+        },
+        {
+            "word": "with",
+            "start": 5.4,
+            "end": 5.7
+        },
+        {
+            "word": "a",
+            "start": 5.7,
+            "end": 5.78
+        },
+        {
+            "word": "Viking",
+            "start": 5.78,
+            "end": 6.04
+        },
+        {
+            "word": "King.",
+            "start": 6.04,
+            "end": 6.46
+        },
+        {
+            "word": "In",
+            "start": 7.24,
+            "end": 7.3
+        },
+        {
+            "word": "the",
+            "start": 7.3,
+            "end": 7.38
+        },
+        {
+            "word": "10th",
+            "start": 7.38,
+            "end": 7.72
+        },
+        {
+            "word": "century,",
+            "start": 7.72,
+            "end": 8.14
+        },
+        {
+            "word": "a",
+            "start": 8.5,
+            "end": 8.7
+        },
+        {
+            "word": "Danish",
+            "start": 8.7,
+            "end": 8.98
+        },
+        {
+            "word": "king",
+            "start": 8.98,
+            "end": 9.38
+        },
+        {
+            "word": "named",
+            "start": 9.38,
+            "end": 9.8
+        },
+        {
+            "word": "Harold",
+            "start": 9.8,
+            "end": 10.06
+        },
+        {
+            "word": "Bluetooth",
+            "start": 10.06,
+            "end": 10.54
+        },
+        {
+            "word": "was",
+            "start": 10.54,
+            "end": 10.9
+        },
+        {
+            "word": "known",
+            "start": 10.9,
+            "end": 11.14
+        },
+        {
+            "word": "for",
+            "start": 11.14,
+            "end": 11.46
+        },
+        {
+            "word": "uniting",
+            "start": 11.46,
+            "end": 11.88
+        },
+        {
+            "word": "parts",
+            "start": 11.88,
+            "end": 12.14
+        },
+        {
+            "word": "of",
+            "start": 12.14,
+            "end": 12.36
+        },
+        {
+            "word": "Scandinavia,",
+            "start": 12.36,
+            "end": 13.22
+        },
+        {
+            "word": "fast",
+            "start": 13.7,
+            "end": 13.84
+        },
+        {
+            "word": "forward",
+            "start": 13.84,
+            "end": 14.3
+        },
+        {
+            "word": "to",
+            "start": 14.3,
+            "end": 14.48
+        },
+        {
+            "word": "1996.",
+            "start": 14.48,
+            "end": 15.24
+        },
+        {
+            "word": "An",
+            "start": 16.34,
+            "end": 16.42
+        },
+        {
+            "word": "Intel",
+            "start": 16.42,
+            "end": 16.78
+        },
+        {
+            "word": "engineer",
+            "start": 16.78,
+            "end": 17.22
+        },
+        {
+            "word": "named",
+            "start": 17.22,
+            "end": 17.66
+        },
+        {
+            "word": "Jim",
+            "start": 17.66,
+            "end": 17.9
+        },
+        {
+            "word": "Cardich",
+            "start": 17.9,
+            "end": 18.18
+        },
+        {
+            "word": "suggested",
+            "start": 18.18,
+            "end": 18.94
+        },
+        {
+            "word": "Bluetooth",
+            "start": 18.94,
+            "end": 19.38
+        },
+        {
+            "word": "as",
+            "start": 19.38,
+            "end": 19.84
+        },
+        {
+            "word": "the",
+            "start": 19.84,
+            "end": 19.98
+        },
+        {
+            "word": "temporary",
+            "start": 19.98,
+            "end": 20.38
+        },
+        {
+            "word": "name",
+            "start": 20.38,
+            "end": 20.86
+        },
+        {
+            "word": "for",
+            "start": 20.86,
+            "end": 21.14
+        },
+        {
+            "word": "a",
+            "start": 21.14,
+            "end": 21.24
+        },
+        {
+            "word": "new",
+            "start": 21.24,
+            "end": 21.42
+        },
+        {
+            "word": "wireless",
+            "start": 21.42,
+            "end": 21.88
+        },
+        {
+            "word": "technology.",
+            "start": 21.88,
+            "end": 22.44
+        },
+        {
+            "word": "Just",
+            "start": 22.44,
+            "end": 23.66
+        },
+        {
+            "word": "as",
+            "start": 23.66,
+            "end": 23.94
+        },
+        {
+            "word": "Harold",
+            "start": 23.94,
+            "end": 24.28
+        },
+        {
+            "word": "united",
+            "start": 24.28,
+            "end": 24.58
+        },
+        {
+            "word": "people,",
+            "start": 24.58,
+            "end": 25.18
+        },
+        {
+            "word": "Bluetooth",
+            "start": 25.86,
+            "end": 25.86
+        },
+        {
+            "word": "would",
+            "start": 25.86,
+            "end": 26.28
+        },
+        {
+            "word": "unite",
+            "start": 26.28,
+            "end": 26.6
+        },
+        {
+            "word": "electronic",
+            "start": 26.6,
+            "end": 27.18
+        },
+        {
+            "word": "devices,",
+            "start": 27.18,
+            "end": 27.7
+        },
+        {
+            "word": "but",
+            "start": 28.7,
+            "end": 28.7
+        },
+        {
+            "word": "the",
+            "start": 28.7,
+            "end": 28.82
+        },
+        {
+            "word": "name",
+            "start": 28.82,
+            "end": 29.04
+        },
+        {
+            "word": "stuck,",
+            "start": 29.04,
+            "end": 29.54
+        },
+        {
+            "word": "and",
+            "start": 30.18,
+            "end": 30.36
+        },
+        {
+            "word": "here's",
+            "start": 30.36,
+            "end": 30.68
+        },
+        {
+            "word": "the",
+            "start": 30.68,
+            "end": 30.8
+        },
+        {
+            "word": "coolest",
+            "start": 30.8,
+            "end": 31.14
+        },
+        {
+            "word": "part.",
+            "start": 31.14,
+            "end": 31.62
+        },
+        {
+            "word": "The",
+            "start": 32.72,
+            "end": 32.84
+        },
+        {
+            "word": "Bluetooth",
+            "start": 32.84,
+            "end": 33.12
+        },
+        {
+            "word": "logo",
+            "start": 33.12,
+            "end": 33.56
+        },
+        {
+            "word": "combines",
+            "start": 33.56,
+            "end": 34.26
+        },
+        {
+            "word": "two",
+            "start": 34.26,
+            "end": 34.66
+        },
+        {
+            "word": "ancient",
+            "start": 34.66,
+            "end": 35.02
+        },
+        {
+            "word": "runes",
+            "start": 35.02,
+            "end": 35.5
+        },
+        {
+            "word": "representing",
+            "start": 35.5,
+            "end": 36.2
+        },
+        {
+            "word": "Harold's",
+            "start": 36.2,
+            "end": 36.84
+        },
+        {
+            "word": "initials,",
+            "start": 36.84,
+            "end": 37.04
+        },
+        {
+            "word": "H",
+            "start": 38.12,
+            "end": 38.24
+        },
+        {
+            "word": "and",
+            "start": 38.24,
+            "end": 38.54
+        },
+        {
+            "word": "B,",
+            "start": 38.54,
+            "end": 38.78
+        },
+        {
+            "word": "so",
+            "start": 39.08,
+            "end": 39.44
+        },
+        {
+            "word": "every",
+            "start": 39.44,
+            "end": 39.8
+        },
+        {
+            "word": "time",
+            "start": 39.8,
+            "end": 40.18
+        },
+        {
+            "word": "you",
+            "start": 40.18,
+            "end": 40.4
+        },
+        {
+            "word": "connect",
+            "start": 40.4,
+            "end": 40.68
+        },
+        {
+            "word": "your",
+            "start": 40.68,
+            "end": 40.94
+        },
+        {
+            "word": "wireless",
+            "start": 40.94,
+            "end": 41.24
+        },
+        {
+            "word": "headphones,",
+            "start": 41.24,
+            "end": 42.0
+        },
+        {
+            "word": "you're",
+            "start": 42.88,
+            "end": 43.02
+        },
+        {
+            "word": "carrying",
+            "start": 43.02,
+            "end": 43.42
+        },
+        {
+            "word": "a",
+            "start": 43.42,
+            "end": 43.66
+        },
+        {
+            "word": "little",
+            "start": 43.66,
+            "end": 43.84
+        },
+        {
+            "word": "piece",
+            "start": 43.84,
+            "end": 44.14
+        },
+        {
+            "word": "of",
+            "start": 44.14,
+            "end": 44.38
+        },
+        {
+            "word": "Viking",
+            "start": 44.38,
+            "end": 44.64
+        },
+        {
+            "word": "history.",
+            "start": 44.64,
+            "end": 45.1
+        }
+    ]
+}
