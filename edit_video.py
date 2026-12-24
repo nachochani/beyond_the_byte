@@ -46,6 +46,9 @@ fade_out = float(music_config["fade_out"])
 # ==========================================
 
 video = RENDERS / "episode_preview.mp4"
+
+narration = EPISODE / "narration.wav"
+
 subtitles = EPISODE / "subtitles.ass"
 
 music = MUSIC_DIR / music_name
@@ -59,7 +62,7 @@ output = RENDERS / (
 # VALIDAR ARCHIVOS
 # ==========================================
 
-for path in [video, subtitles, music]:
+for path in [video, narration, subtitles, music]:
 
     if not path.exists():
 
@@ -100,16 +103,21 @@ filters = (
     # Subtitulos
     "[0:v]ass=subtitles.ass[vout];"
 
-    # Narracion
-    "[0:a]volume=1.0,"
-    "aresample=48000,"
-    "aformat=channel_layouts=stereo[voice];"
-
-    # Musica ambiental
-    f"[1:a]atrim=duration={duration},"
-    "asetpts=PTS-STARTPTS,"
+    # Narracion original
+    "[1:a]"
     "aresample=48000,"
     "aformat=channel_layouts=stereo,"
+    "asetpts=N/SR/TB,"
+    "volume=1.0,"
+    "apad,"
+    f"atrim=duration={duration}[voice];"
+
+    # Musica ambiental
+    "[2:a]"
+    "aresample=48000,"
+    "aformat=channel_layouts=stereo,"
+    "asetpts=N/SR/TB,"
+    f"atrim=duration={duration},"
     f"volume={music_volume},"
     f"afade=t=in:st=0:d={fade_in},"
     f"afade=t=out:st={fade_out_start}:"
@@ -117,8 +125,9 @@ filters = (
 
     # Mezclar narracion y musica
     "[voice][music]"
-    "amix=inputs=2:duration=first:normalize=0,"
-    "alimiter=limit=0.95:level=0:latency=1[aout]"
+    "amix=inputs=2:"
+    "duration=first:"
+    "normalize=0[aout]"
 )
 
 
@@ -131,6 +140,7 @@ print("BEYOND THE BYTE - POSTPRODUCCION")
 print("=" * 50)
 
 print(f"Episodio: {episode_name}")
+print(f"Narracion: {narration.name}")
 print(f"Musica: {music_name}")
 print(f"Volumen: {music_volume * 100:.0f}%")
 print(f"Inicio musical: {music_start}s")
@@ -142,8 +152,13 @@ command = [
     "-y",
     "-hide_banner",
 
+    # Entrada 0: Video
     "-i", str(video),
 
+    # Entrada 1: Narracion original
+    "-i", str(narration),
+
+    # Entrada 2: Musica ambiental
     "-stream_loop", "-1",
     "-ss", str(music_start),
     "-i", str(music),
@@ -187,3 +202,4 @@ print("EDICION COMPLETADA CORRECTAMENTE")
 print("=" * 50)
 
 print(f"Archivo: {output}")
+
