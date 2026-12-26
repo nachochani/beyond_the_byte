@@ -50,7 +50,10 @@ def create_phone():
     )
 
     screen = material(
-        "Phone screen", (0.015, 0.08, 0.16)
+        "Phone screen",
+        (0.003, 0.008, 0.020),
+        metallic=0.0,
+        roughness=0.35
     )
 
     black = material(
@@ -90,7 +93,10 @@ def create_laptop():
     )
 
     screen = material(
-        "Laptop display", (0.015, 0.08, 0.16)
+        "Laptop display",
+        (0.003, 0.008, 0.020),
+        metallic=0.0,
+        roughness=0.35
     )
 
     dark = material(
