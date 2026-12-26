@@ -5,6 +5,8 @@
     "width": 540,
     "height": 960,
     "fps": 30,
+
+
     "audio": {
         "music": {
             "file": "landing.mp3",
@@ -13,8 +15,61 @@
             "fade_in": 0.8,
             "fade_out": 1.5
         },
-        "sfx": []
+        "sfx": [
+            {
+                "file": "digital_pulse.wav",
+                "start": 1.0,
+                "volume": 0.10
+            },
+            {
+                "file": "soft_impact.wav",
+                "start": 5.5,
+                "volume": 0.12
+            },
+            {
+                "file": "nordic_wind.wav",
+                "start": 9.5,
+                "volume": 0.06
+            },
+            {
+                "file": "retro_startup.wav",
+                "start": 15.0,
+                "volume": 0.08
+            },
+            {
+                "file": "digital_connection.wav",
+                "start": 25.0,
+                "volume": 0.08
+            },
+            {
+                "file": "digital_connection.wav",
+                "start": 26.5,
+                "volume": 0.08
+            },
+            {
+                "file": "digital_connection.wav",
+                "start": 28.0,
+                "volume": 0.08
+            },
+            {
+                "file": "energy_buildup.wav",
+                "start": 35.5,
+                "volume": 0.08
+            },
+            {
+                "file": "energy_impact.wav",
+                "start": 37.3,
+                "volume": 0.12
+            },
+            {
+                "file": "connection_chime.wav",
+                "start": 42.0,
+                "volume": 0.10
+            }
+        ]
     },
+
+
     "scenes": [
         {
             "file": "bluetooth_intro_v3.mp4",

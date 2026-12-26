@@ -18,6 +18,7 @@ EPISODE = ROOT / "episodes" / episode_name
 RENDERS = EPISODE / "renders"
 
 MUSIC_DIR = ROOT / "assets" / "audio" / "music"
+SFX_DIR = ROOT / "assets" / "audio" / "sfx"
 
 
 # ==========================================
@@ -28,6 +29,8 @@ with open(EPISODE / "episode.json", encoding="utf-8") as f:
     config = json.load(f)
 
 music_config = config["audio"]["music"]
+
+sfx_config = config["audio"].get("sfx", [])
 
 music_name = (
     sys.argv[2]
@@ -52,15 +55,25 @@ narration = EPISODE / "narration.wav"
 music = MUSIC_DIR / music_name
 
 output = RENDERS / (
-    f"episode_{music.stem}_v2.mp4"
+    f"episode_{music.stem}_sfx.mp4"
 )
+
+sfx_files = [
+    SFX_DIR / effect["file"]
+    for effect in sfx_config
+]
 
 
 # ==========================================
 # VALIDAR ARCHIVOS
 # ==========================================
 
-for path in [video, narration, music]:
+for path in [
+    video,
+    narration,
+    music,
+    *sfx_files
+]:
 
     if not path.exists():
 
@@ -68,7 +81,7 @@ for path in [video, narration, music]:
 
 
 # ==========================================
-# OBTENER DURACION DEL VIDEO
+# OBTENER DURACION
 # ==========================================
 
 def get_duration(path):
@@ -94,61 +107,15 @@ fade_out_start = max(
 
 
 # ==========================================
-# FILTROS DE AUDIO
+# ENTRADAS DE FFMPEG
 # ==========================================
-
-filters = (
-
-    # Narracion original
-    "[1:a]"
-    "aresample=48000,"
-    "aformat=channel_layouts=stereo,"
-    "asetpts=N/SR/TB,"
-    "volume=1.0,"
-    "apad,"
-    f"atrim=duration={duration}[voice];"
-
-    # Musica ambiental
-    "[2:a]"
-    "aresample=48000,"
-    "aformat=channel_layouts=stereo,"
-    "asetpts=N/SR/TB,"
-    f"atrim=duration={duration},"
-    f"volume={music_volume},"
-    f"afade=t=in:st=0:d={fade_in},"
-    f"afade=t=out:st={fade_out_start}:"
-    f"d={fade_out}[music];"
-
-    # Mezcla final
-    "[voice][music]"
-    "amix=inputs=2:"
-    "duration=first:"
-    "normalize=0[aout]"
-)
-
-
-# ==========================================
-# PROCESAR AUDIO
-# ==========================================
-
-print("\n" + "=" * 50)
-print("BEYOND THE BYTE - AUDIO MIXING")
-print("=" * 50)
-
-print(f"Episodio: {episode_name}")
-print(f"Video: {video.name}")
-print(f"Narracion: {narration.name}")
-print(f"Musica: {music_name}")
-print(f"Volumen: {music_volume * 100:.0f}%")
-print(f"Duracion: {duration:.2f}s")
-
 
 command = [
     "ffmpeg",
     "-y",
     "-hide_banner",
 
-    # Entrada 0: Video con subtitulos
+    # Entrada 0: Video
     "-i", str(video),
 
     # Entrada 1: Narracion
@@ -157,20 +124,128 @@ command = [
     # Entrada 2: Musica
     "-stream_loop", "-1",
     "-ss", str(music_start),
-    "-i", str(music),
+    "-i", str(music)
+]
 
-    "-filter_complex", filters,
 
-    # Conservar imagen original
+# Agregar efectos como nuevas entradas
+
+for path in sfx_files:
+
+    command.extend([
+        "-i", str(path)
+    ])
+
+
+# ==========================================
+# FILTROS DE NARRACION Y MUSICA
+# ==========================================
+
+filters = [
+
+    # Narracion
+    (
+        "[1:a]"
+        "aresample=48000,"
+        "aformat=channel_layouts=stereo,"
+        "asetpts=N/SR/TB,"
+        "volume=1.0,"
+        "apad,"
+        f"atrim=duration={duration}[voice]"
+    ),
+
+    # Musica
+    (
+        "[2:a]"
+        "aresample=48000,"
+        "aformat=channel_layouts=stereo,"
+        "asetpts=N/SR/TB,"
+        f"atrim=duration={duration},"
+        f"volume={music_volume},"
+        f"afade=t=in:st=0:d={fade_in},"
+        f"afade=t=out:st={fade_out_start}:"
+        f"d={fade_out}[music]"
+    )
+]
+
+mix_inputs = [
+    "[voice]",
+    "[music]"
+]
+
+
+# ==========================================
+# PROCESAR EFECTOS DE SONIDO
+# ==========================================
+
+for index, effect in enumerate(sfx_config):
+
+    input_index = index + 3
+
+    start = float(effect["start"])
+
+    volume = float(effect["volume"])
+
+    if start < 0 or start >= duration:
+
+        raise ValueError(
+            f"Tiempo invalido: {effect['file']}"
+        )
+
+    if volume < 0:
+
+        raise ValueError(
+            f"Volumen invalido: {effect['file']}"
+        )
+
+    delay_ms = round(start * 1000)
+
+    label = f"sfx{index}"
+
+    filters.append(
+        f"[{input_index}:a]"
+        "aresample=48000,"
+        "aformat=channel_layouts=stereo,"
+        "asetpts=N/SR/TB,"
+        f"volume={volume},"
+        f"adelay={delay_ms}:all=1"
+        f"[{label}]"
+    )
+
+    mix_inputs.append(
+        f"[{label}]"
+    )
+
+
+# ==========================================
+# MEZCLA FINAL
+# ==========================================
+
+filters.append(
+    "".join(mix_inputs) +
+    f"amix=inputs={len(mix_inputs)}:"
+    "duration=first:"
+    "normalize=0[aout]"
+)
+
+filter_complex = ";".join(filters)
+
+
+# ==========================================
+# CONFIGURACION DE SALIDA
+# ==========================================
+
+command.extend([
+
+    "-filter_complex", filter_complex,
+
     "-map", "0:v:0",
-
-    # Utilizar nueva mezcla de audio
     "-map", "[aout]",
 
-    # No recodificar video
+    # Conservar imagen original
     "-c:v", "copy",
 
-    # Codificar audio
+    # Procesar solamente audio
     "-c:a", "aac",
     "-b:a", "192k",
     "-ar", "48000",
@@ -178,8 +253,36 @@ command = [
     "-movflags", "+faststart",
 
     str(output)
-]
+])
 
+
+# ==========================================
+# INFORMACION
+# ==========================================
+
+print("\n" + "=" * 50)
+print("BEYOND THE BYTE - SOUND DESIGN")
+print("=" * 50)
+
+print(f"Episodio: {episode_name}")
+print(f"Musica: {music_name}")
+print(f"Volumen musical: {music_volume * 100:.0f}%")
+print(f"Duracion: {duration:.2f}s")
+
+print(f"\nEfectos de sonido: {len(sfx_config)}")
+
+for effect in sfx_config:
+
+    print(
+        f" - {effect['file']}"
+        f" | Inicio: {effect['start']}s"
+        f" | Volumen: {effect['volume'] * 100:.0f}%"
+    )
+
+
+# ==========================================
+# EJECUTAR FFMPEG
+# ==========================================
 
 subprocess.run(
     command,
@@ -193,7 +296,7 @@ subprocess.run(
 # ==========================================
 
 print("\n" + "=" * 50)
-print("MEZCLA DE AUDIO COMPLETADA")
+print("DISENO SONORO COMPLETADO")
 print("=" * 50)
 
 print(f"Archivo: {output}")
