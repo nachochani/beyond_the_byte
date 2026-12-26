@@ -72,31 +72,31 @@
 
     "scenes": [
         {
-            "file": "bluetooth_intro_v3.mp4",
+            "file": "bluetooth_intro_v8.mp4",
             "start": 0
         },
         {
-            "file": "harald_animated.mp4",
+            "file": "harald_animated_v2.mp4",
             "start": 4.52
         },
         {
-            "file": "scandinavia.mp4",
+            "file": "scandinavia_v7.mp4",
             "start": 9.50
         },
         {
-            "file": "bluetooth_origin.mp4",
+            "file": "bluetooth_origin_v3.mp4",
             "start": 13.70
         },
         {
-            "file": "connected_devices.mp4",
+            "file": "connected_devices_v5.mp4",
             "start": 22.44
         },
         {
-            "file": "bluetooth_runes.mp4",
+            "file": "bluetooth_runes_v2.mp4",
             "start": 32.72
         },
         {
-            "file": "bluetooth_ending.mp4",
+            "file": "bluetooth_ending_v2.mp4",
             "start": 39.12
         }
     ]
