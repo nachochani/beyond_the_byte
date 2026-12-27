@@ -3,20 +3,39 @@ import json
 import sys
 import math
 import subprocess
+import argparse
 
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
 
-episode_name = (
-    sys.argv[1]
-    if len(sys.argv) > 1
-    else "001_bluetooth"
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "episode",
+    nargs="?",
+    default="001_bluetooth"
 )
 
+parser.add_argument(
+    "--quality",
+    choices=["preview", "full_hd"],
+    default="preview"
+)
+
+options = parser.parse_args()
+
+episode_name = options.episode
+
 EPISODE = ROOT / "episodes" / episode_name
+
 RENDERS = EPISODE / "renders"
+
+if options.quality == "full_hd":
+
+    RENDERS = RENDERS / "full_hd"
+
 CONFIG = EPISODE / "episode.json"
 
 
@@ -60,10 +79,21 @@ with open(CONFIG, "r", encoding="utf-8") as file:
 
 
 narration = EPISODE / config["narration"]
-output = RENDERS / config["output"]
 
-width = config["width"]
-height = config["height"]
+if options.quality == "full_hd":
+
+    output = RENDERS / "episode_full_hd.mp4"
+
+    width = 1080
+    height = 1920
+
+else:
+
+    output = RENDERS / config["output"]
+
+    width = config["width"]
+    height = config["height"]
+
 fps = config["fps"]
 
 scenes = config["scenes"]
@@ -211,7 +241,7 @@ for index, scene in enumerate(scenes):
         "-an",
         "-c:v", "libx264",
         "-preset", "fast",
-        "-crf", "18",
+        "-crf", "16",
         "-pix_fmt", "yuv420p",
         str(destination)
     ]

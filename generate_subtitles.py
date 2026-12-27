@@ -78,6 +78,49 @@ for item in data["words"]:
 
 
 # ==========================================
+# CORRECCIONES MANUALES DE TIMESTAMPS
+# ==========================================
+
+overrides_path = EPISODE / "timestamp_overrides.json"
+
+if overrides_path.exists():
+
+    with open(overrides_path, encoding="utf-8") as f:
+        overrides = json.load(f)
+
+    for correction in overrides:
+
+        for word in words:
+
+            same_word = (
+                word["word"].strip().lower()
+                == correction["word"].strip().lower()
+            )
+
+            same_timestamp = (
+                abs(
+                    word["start"]
+                    - correction["original_start"]
+                ) < 0.01
+            )
+
+            if same_word and same_timestamp:
+
+                print(
+                    f"Corrigiendo {word['word']}: "
+                    f"{word['start']:.2f} - "
+                    f"{word['end']:.2f} -> "
+                    f"{correction['start']:.2f} - "
+                    f"{correction['end']:.2f}"
+                )
+
+                word["start"] = correction["start"]
+                word["end"] = correction["end"]
+
+                break
+
+
+# ==========================================
 # CORREGIR DURACIONES INVALIDAS
 # ==========================================
 
