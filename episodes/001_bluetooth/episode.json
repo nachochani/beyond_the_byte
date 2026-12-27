@@ -8,6 +8,53 @@
 
 
     "audio": {
+        "ambience": [
+            {
+                "file": "technology/anticipation_ambience.mp3",
+                "start": 0,
+                "end": 4.72,
+                "offset": 0,
+                "volume": 0.08,
+                "fade_in": 0.5,
+                "fade_out": 0.4
+            },
+            {
+                "file": "nature/winter_wind.mp3",
+                "start": 4.32,
+                "end": 13.90,
+                "offset": 0,
+                "volume": 0.12,
+                "fade_in": 0.4,
+                "fade_out": 0.4
+            },
+            {
+                "file": "interiors/office_ambience.mp3",
+                "start": 13.50,
+                "end": 22.64,
+                "offset": 0,
+                "volume": 0.10,
+                "fade_in": 0.4,
+                "fade_out": 0.4
+            },
+            {
+                "file": "interiors/computer_hum.mp3",
+                "start": 16.47,
+                "end": 22.44,
+                "offset": 0,
+                "volume": 0.05,
+                "fade_in": 0.3,
+                "fade_out": 0.4
+            },
+            {
+                "file": "technology/anticipation_ambience.mp3",
+                "start": 22.24,
+                "end": 46.12,
+                "offset": 5,
+                "volume": 0.08,
+                "fade_in": 0.4,
+                "fade_out": 1.2
+            }
+        ],
         "music": {
             "file": "landing.mp3",
             "volume": 0.03,
@@ -17,54 +64,24 @@
         },
         "sfx": [
             {
-                "file": "digital_pulse.wav",
-                "start": 1.0,
-                "volume": 0.10
-            },
-            {
                 "file": "soft_impact.wav",
-                "start": 5.5,
-                "volume": 0.12
-            },
-            {
-                "file": "nordic_wind.wav",
-                "start": 9.5,
-                "volume": 0.06
+                "start": 5.90,
+                "volume": 0.08
             },
             {
                 "file": "retro_startup.wav",
-                "start": 15.0,
-                "volume": 0.08
-            },
-            {
-                "file": "digital_connection.wav",
-                "start": 25.0,
-                "volume": 0.08
-            },
-            {
-                "file": "digital_connection.wav",
-                "start": 26.5,
-                "volume": 0.08
-            },
-            {
-                "file": "digital_connection.wav",
-                "start": 28.0,
-                "volume": 0.08
-            },
-            {
-                "file": "energy_buildup.wav",
-                "start": 35.5,
-                "volume": 0.08
+                "start": 16.47,
+                "volume": 0.05
             },
             {
                 "file": "energy_impact.wav",
-                "start": 37.3,
-                "volume": 0.12
+                "start": 36.97,
+                "volume": 0.08
             },
             {
                 "file": "connection_chime.wav",
-                "start": 42.0,
-                "volume": 0.10
+                "start": 42.00,
+                "volume": 0.06
             }
         ]
     },
