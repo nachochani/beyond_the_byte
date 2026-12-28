@@ -1,5 +1,5 @@
 
-import sys
+import argparse
 import subprocess
 
 from pathlib import Path
@@ -7,33 +7,71 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-episode_name = (
-    sys.argv[1]
-    if len(sys.argv) > 1
-    else "001_bluetooth"
+
+# ==========================================
+# ARGUMENTOS
+# ==========================================
+
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "episode",
+    nargs="?",
+    default="001_bluetooth"
 )
 
-EPISODE = ROOT / "episodes" / episode_name
-RENDERS = EPISODE / "renders"
+parser.add_argument(
+    "video_name",
+    nargs="?",
+    default=None
+)
+
+parser.add_argument(
+    "--quality",
+    choices=["preview", "full_hd"],
+    default="preview"
+)
+
+options = parser.parse_args()
 
 
 # ==========================================
 # CONFIGURACION
 # ==========================================
 
-video_name = (
-    sys.argv[2]
-    if len(sys.argv) > 2
-    else "episode_ambience_v5.mp4"
-)
+episode_name = options.episode
+
+EPISODE = ROOT / "episodes" / episode_name
+
+RENDERS = EPISODE / "renders"
+
+if options.quality == "full_hd":
+
+    RENDERS = RENDERS / "full_hd"
+
+    default_video = "episode_full_hd_audio.mp4"
+
+else:
+
+    default_video = "episode_ambience_v5.mp4"
+
+
+video_name = options.video_name or default_video
 
 video = RENDERS / video_name
 
 subtitles = EPISODE / "subtitles.ass"
 
-output = RENDERS / (
-    f"{video.stem}_subtitled.mp4"
-)
+
+if options.quality == "full_hd":
+
+    output = RENDERS / "episode_final.mp4"
+
+else:
+
+    output = RENDERS / (
+        f"{video.stem}_subtitled.mp4"
+    )
 
 
 # ==========================================
@@ -45,6 +83,12 @@ for path in [video, subtitles]:
     if not path.exists():
         raise FileNotFoundError(path)
 
+if video.resolve() == output.resolve():
+
+    raise ValueError(
+        "El video de entrada y salida no pueden ser iguales"
+    )
+
 
 # ==========================================
 # INFORMACION
@@ -55,6 +99,7 @@ print("BEYOND THE BYTE - SUBTITLES")
 print("=" * 50)
 
 print(f"Episodio: {episode_name}")
+print(f"Calidad: {options.quality}")
 print(f"Video: {video.name}")
 print(f"Subtitulos: {subtitles.name}")
 print("Audio: conservar mezcla original")
@@ -71,20 +116,18 @@ command = [
 
     "-i", str(video),
 
-    # Incorporar subtitulos
     "-vf", "ass=subtitles.ass",
 
-    # Seleccionar video y audio originales
     "-map", "0:v:0",
     "-map", "0:a:0",
 
-    # Codificacion de video
     "-c:v", "libx264",
     "-preset", "medium",
-    "-crf", "18",
+
+    "-crf", "16" if options.quality == "full_hd" else "18",
+
     "-pix_fmt", "yuv420p",
 
-    # Conservar audio sin recodificar
     "-c:a", "copy",
 
     "-movflags", "+faststart",
@@ -109,3 +152,4 @@ print("SUBTITULOS INCORPORADOS CORRECTAMENTE")
 print("=" * 50)
 
 print(f"Archivo: {output}")
+

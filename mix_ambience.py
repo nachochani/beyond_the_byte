@@ -2,20 +2,37 @@
 import sys
 import json
 import subprocess
+import argparse
 
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
 
-episode_name = (
-    sys.argv[1]
-    if len(sys.argv) > 1
-    else "001_bluetooth"
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "episode",
+    nargs="?",
+    default="001_bluetooth"
 )
 
+parser.add_argument(
+    "--quality",
+    choices=["preview", "full_hd"],
+    default="preview"
+)
+
+options = parser.parse_args()
+
+episode_name = options.episode
+
 EPISODE = ROOT / "episodes" / episode_name
+
 RENDERS = EPISODE / "renders"
+
+if options.quality == "full_hd":
+    RENDERS = RENDERS / "full_hd"
 
 AMBIENCE_DIR = ROOT / "assets" / "audio" / "ambience"
 SFX_DIR = ROOT / "assets" / "audio" / "sfx"
@@ -30,10 +47,19 @@ with open(EPISODE / "episode.json", encoding="utf-8") as f:
 
 ambience_config = config["audio"]["ambience"]
 
-video = RENDERS / config["output"]
 narration = EPISODE / config["narration"]
 
-output = RENDERS / "episode_ambience_v5.mp4"
+if options.quality == "full_hd":
+
+    video = RENDERS / "episode_full_hd.mp4"
+
+    output = RENDERS / "episode_full_hd_audio.mp4"
+
+else:
+
+    video = RENDERS / config["output"]
+
+    output = RENDERS / "episode_ambience_v5.mp4"
 
 
 # ==========================================
