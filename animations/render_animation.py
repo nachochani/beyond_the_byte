@@ -39,6 +39,18 @@ parser.add_argument(
     action="store_true"
 )
 
+parser.add_argument(
+    "--start",
+    type=int,
+    default=None
+)
+
+parser.add_argument(
+    "--end",
+    type=int,
+    default=None
+)
+
 options = parser.parse_args(args)
 
 
@@ -100,6 +112,10 @@ scene = bpy.context.scene
 scene.render.resolution_x = width
 scene.render.resolution_y = height
 scene.render.resolution_percentage = 100
+
+# Aumentar buffer de sombras en Full HD
+if options.quality == "full_hd":
+    scene.eevee.shadow_pool_size = "1024"
 
 scene.render.fps = 30
 scene.render.fps_base = 1
@@ -173,9 +189,24 @@ def valid_frame(path):
 # RENDERIZADO
 # ==========================================
 
+start_frame = (
+    options.start
+    if options.start is not None
+    else scene.frame_start
+)
+
+end_frame = (
+    options.end
+    if options.end is not None
+    else scene.frame_end
+)
+
+if not scene.frame_start <= start_frame <= end_frame <= scene.frame_end:
+    raise ValueError("Rango de fotogramas invalido")
+
 for frame in range(
-    scene.frame_start,
-    scene.frame_end + 1
+    start_frame,
+    end_frame + 1
 ):
 
     frame_path = FRAMES / f"frame_{frame:04d}.png"
