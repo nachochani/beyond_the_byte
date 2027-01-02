@@ -1,0 +1,126 @@
+
+{
+    "ambience": [
+        {
+            "file": "technology/anticipation_ambience.mp3",
+            "start": {
+                "scene": "intro",
+                "point": "start"
+            },
+            "end": {
+                "scene": "intro",
+                "point": "end",
+                "offset": 0.2
+            },
+            "offset": 0,
+            "volume": 0.08,
+            "fade_in": 0.5,
+            "fade_out": 0.4
+        },
+        {
+            "file": "nature/winter_wind.mp3",
+            "start": {
+                "scene": "harald",
+                "point": "start",
+                "offset": -0.2
+            },
+            "end": {
+                "scene": "scandinavia",
+                "point": "end",
+                "offset": 0.2
+            },
+            "offset": 0,
+            "volume": 0.12,
+            "fade_in": 0.4,
+            "fade_out": 0.4
+        },
+        {
+            "file": "interiors/office_ambience.mp3",
+            "start": {
+                "scene": "origin",
+                "point": "start",
+                "offset": -0.2
+            },
+            "end": {
+                "scene": "origin",
+                "point": "end",
+                "offset": 0.2
+            },
+            "offset": 0,
+            "volume": 0.10,
+            "fade_in": 0.4,
+            "fade_out": 0.4
+        },
+        {
+            "file": "interiors/computer_hum.mp3",
+            "start": {
+                "scene": "origin",
+                "frame": 90,
+                "frames": 270
+            },
+            "end": {
+                "scene": "origin",
+                "point": "end"
+            },
+            "offset": 0,
+            "volume": 0.05,
+            "fade_in": 0.3,
+            "fade_out": 0.4
+        },
+        {
+            "file": "technology/anticipation_ambience.mp3",
+            "start": {
+                "scene": "devices",
+                "point": "start",
+                "offset": -0.2
+            },
+            "end": {
+                "scene": "ending",
+                "point": "end"
+            },
+            "offset": 5,
+            "volume": 0.08,
+            "fade_in": 0.4,
+            "fade_out": 1.2
+        }
+    ],
+    "sfx": [
+        {
+            "file": "soft_impact.wav",
+            "start": {
+                "scene": "harald",
+                "frame": 50,
+                "frames": 180
+            },
+            "volume": 0.08
+        },
+        {
+            "file": "retro_startup.wav",
+            "start": {
+                "scene": "origin",
+                "frame": 90,
+                "frames": 270,
+                "offset": -0.1
+            },
+            "volume": 0.05
+        },
+        {
+            "file": "energy_impact.wav",
+            "start": {
+                "scene": "runes",
+                "frame": 160,
+                "frames": 240
+            },
+            "volume": 0.08
+        },
+        {
+            "file": "connection_chime.wav",
+            "start": {
+                "scene": "ending",
+                "frame": 85,
+                "frames": 210
+            },
+            "volume": 0.06
+        }
+    ]
+}

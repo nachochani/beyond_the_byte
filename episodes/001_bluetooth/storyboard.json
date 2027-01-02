@@ -1,0 +1,58 @@
+
+{
+    "scenes": [
+        {
+            "id": "intro",
+            "file": "bluetooth_intro_v8.mp4",
+            "start": 0
+        },
+        {
+            "id": "harald",
+            "file": "harald_animated_v2.mp4",
+            "trigger": {
+                "en": "And it all started",
+                "es": "Y todo comenzó"
+            }
+        },
+        {
+            "id": "scandinavia",
+            "file": "scandinavia_v7.mp4",
+            "trigger": {
+                "en": "Harald Bluetooth was known",
+                "es": "Harald Bluetooth era conocido"
+            }
+        },
+        {
+            "id": "origin",
+            "file": "bluetooth_origin_v3.mp4",
+            "trigger": {
+                "en": "Fast forward",
+                "es": "Avancemos hasta"
+            }
+        },
+        {
+            "id": "devices",
+            "file": "connected_devices_v5.mp4",
+            "trigger": {
+                "en": "Just as Harald",
+                "es": "Del mismo modo que"
+            }
+        },
+        {
+            "id": "runes",
+            "file": "bluetooth_runes_v2.mp4",
+            "trigger": {
+                "en": "The Bluetooth logo combines",
+                "es": "El símbolo de Bluetooth combina"
+            }
+        },
+        {
+            "id": "ending",
+            "file": "bluetooth_ending_v2.mp4",
+            "trigger": {
+                "en": "So every time",
+                "es": "Así que cada vez"
+            }
+        }
+    ]
+}

@@ -1,59 +1,148 @@
 
-# Entornos virtuales
+# ==========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==========================================
+
 venv/
+venv_qwen/
 .venv/
 env/
 
-# Python
+
+# ==========================================
+# PYTHON
+# ==========================================
+
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
 
-# Variables de entorno y credenciales
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND CREDENTIALS
+# ==========================================
+
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Editores
+
+# ==========================================
+# EDITORS
+# ==========================================
+
 .vscode/
 .idea/
 
-# Archivos del sistema
+
+# ==========================================
+# SYSTEM FILES
+# ==========================================
+
 Thumbs.db
 .DS_Store
 
-# Blender
+
+# ==========================================
+# BLENDER
+# ==========================================
+
+*.blend
 *.blend1
 *.blend2
-*.blend
 
-# Audio
+
+# ==========================================
+# AUDIO FILES
+# ==========================================
+
 *.wav
 *.mp3
 *.flac
 *.ogg
+*.m4a
+*.aac
 
-# Videos
+
+# ==========================================
+# VIDEO FILES
+# ==========================================
+
 *.mp4
 *.mov
 *.avi
 *.mkv
+*.webm
 
-# Renderizados
+
+# ==========================================
+# RENDERED ASSETS
+# ==========================================
+
 renders/
 frames/
 assembly_temp/
 
-# Archivos temporales
+
+# ==========================================
+# GENERATED EPISODE FILES
+# ==========================================
+
+episodes/*/en/output/
+episodes/*/es/output/
+
+episodes/*/en/timestamps.json
+episodes/*/es/timestamps.json
+
+episodes/*/en/aligned_timestamps.json
+episodes/*/es/aligned_timestamps.json
+
+episodes/*/en/refined_timestamps.json
+episodes/*/es/refined_timestamps.json
+
+episodes/*/en/alignment_report.json
+episodes/*/es/alignment_report.json
+
+episodes/*/en/refinement_report.json
+episodes/*/es/refinement_report.json
+
+episodes/*/en/voice_metadata.json
+episodes/*/es/voice_metadata.json
+
+episodes/*/en/timeline.json
+episodes/*/es/timeline.json
+
+episodes/*/en/subtitles.ass
+episodes/*/es/subtitles.ass
+
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
 temp/
 tmp/
+*.tmp
 *.log
 
-# Modelos de inteligencia artificial
+
+# ==========================================
+# AI MODEL WEIGHTS
+# ==========================================
+
 *.onnx
 *.pth
 *.pt
 *.safetensors
+
+
+# ==========================================
+# EXPERIMENTAL OUTPUTS
+# ==========================================
+
+voice_tests/
+voice_tests_directed/
+assets/voices/tests/
